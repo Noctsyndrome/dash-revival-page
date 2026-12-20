@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Dash Revival</title>
+<meta name="description" content="Project Dash Revival — 《洛克人 DASH》系列个人企划。">
+<link rel="canonical" href="https://www.denkibrew.com/dash-revival/">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<style>
+  * { box-sizing: border-box; }
+
+  @keyframes gear-scroll {
+    from { background-position: 0 0; }
+    to { background-position: 128px 128px; }
+  }
+
+  body {
+    margin: 0;
+    padding: 20px 12px 36px;
+    background-color: #6a71ac;
+    background-image: url("assets/gear-bg.png");
+    background-repeat: repeat;
+    background-size: 128px 128px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    animation: gear-scroll 10s linear infinite;
+    color: #111111;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  html[lang="en"] body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body { animation: none; }
+  }
+
+  a { color: #0000cc; text-decoration: underline; }
+  a:visited { color: #551a8b; }
+  a:active, a:hover { color: #cc0000; }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #232548;
+    padding: 20px 30px 30px;
+  }
+
+  .lang-bar {
+    text-align: right;
+    font-size: 12px;
+    color: #444;
+    margin-bottom: 6px;
+  }
+
+  .lang-btn {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0 2px;
+    font: inherit;
+    color: #0000cc;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .lang-btn:hover { color: #cc0000; }
+  .lang-btn[aria-pressed="true"] {
+    color: #111111;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: default;
+  }
+
+  header {
+    text-align: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #ccccff;
+    margin-bottom: 18px;
+  }
+
+  header h1 {
+    margin: 4px 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+  }
+
+  header .subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: #222;
+  }
+
+  .top-grid {
+    display: grid;
+    grid-template-columns: 298px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    margin-bottom: 22px;
+  }
+
+  .cover-box {
+    text-align: center;
+  }
+
+  .cover-box img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #333;
+    image-rendering: auto;
+    background: #fff;
+  }
+
+  .cover-box .source {
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #555;
+  }
+
+  table.retro {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #222;
+    font-size: 13px;
+  }
+
+  table.retro th {
+    background: #ccccff;
+    border: 1px solid #222;
+    padding: 5px 8px;
+    text-align: center;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: 0.04em;
+  }
+
+  table.retro td {
+    border: 1px solid #222;
+    padding: 8px 12px;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .menu-list li {
+    margin: 3px 0;
+  }
+
+  .menu-list .sub {
+    display: block;
+    margin: 2px 0 4px 16px;
+    font-size: 12px;
+    color: #444;
+  }
+
+  table.retro td.more-cell {
+    text-align: center;
+    padding: 16px 12px;
+  }
+
+  .more-note {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: #444;
+  }
+
+  .more-mascot {
+    display: inline-block;
+    width: 68px;
+    height: auto;
+    image-rendering: auto;
+  }
+
+  .section-gap {
+    margin-top: 18px;
+  }
+
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 4px;
+  }
+
+  .shot-item {
+    text-align: center;
+  }
+
+  .shot-item a {
+    display: block;
+    border: 1px solid #333;
+    background: #000;
+  }
+
+  .shot-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .shot-item .label {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #333;
+  }
+
+  .disc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 4px;
+  }
+
+  .disc-item {
+    text-align: center;
+  }
+
+  .disc-item a {
+    display: block;
+    border: 1px solid #333;
+    background: #fff;
+  }
+
+  .disc-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: auto;
+  }
+
+  .disc-item .label {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #333;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 4px;
+  }
+
+  .photo-grid .disc-item a {
+    background: #000;
+  }
+
+  .photo-grid .disc-item img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  footer {
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid #999;
+    text-align: center;
+    font-size: 12px;
+    color: #333;
+    line-height: 1.7;
+  }
+
+  footer p {
+    margin: 4px 0;
+  }
+
+  @media (max-width: 660px) {
+    body { padding: 12px 8px 24px; }
+    .container { padding: 14px 14px 20px; }
+    .top-grid { grid-template-columns: 1fr; }
+    .shot-grid { grid-template-columns: 1fr; }
+    .photo-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="lang-bar" aria-label="Language">
+    [ <button type="button" class="lang-btn" id="btn-zh" aria-pressed="true">中文</button> | <button type="button" class="lang-btn" id="btn-en" aria-pressed="false">English</button> ]
+  </div>
+
+  <header>
+    <h1>Project Dash Revival</h1>
+    <p class="subtitle" data-i18n="subtitle">《洛克人 DASH》系列个人企划</p>
+  </header>
+
+  <div class="top-grid">
+    <div class="cover-box">
+      <a href="assets/dash2-keyart.webp" target="_blank" rel="noopener">
+        <img src="assets/dash2-keyart.webp" width="1000" height="1440" alt="Rockman DASH 2 Key Visual">
+      </a>
+      <div class="source" data-i18n="coverSource">来源：CAPCOM SPECIAL SELECTION ロックマンDASH2</div>
+    </div>
+
+    <table class="retro">
+      <tr><th data-i18n="thPatches">汉化补丁</th></tr>
+      <tr>
+        <td>
+          <ul class="menu-list">
+            <li>
+              ・ <span data-i18n="d1Name">洛克人 DASH 钢铁之心（SLPS-01141）</span>
+              <span class="sub">
+                v1.0-preview1 ·
+                <a href="https://github.com/Noctsyndrome/dash-revival-l10n/releases" data-i18n="lnkReleases">Releases</a> ·
+                <a href="https://github.com/Noctsyndrome/dash-revival-l10n/blob/main/docs/dash1.md" data-i18n="lnkGuide">使用说明</a>
+              </span>
+            </li>
+            <li>
+              ・ <span data-i18n="d2Name">洛克人 DASH 2 伟大的遗产（SLPS-02711）</span>
+              <span class="sub">
+                v1.0-preview1 ·
+                <a href="https://github.com/Noctsyndrome/dash-revival-l10n/releases" data-i18n="lnkReleases">Releases</a> ·
+                <a href="https://github.com/Noctsyndrome/dash-revival-l10n/blob/main/docs/dash2.md" data-i18n="lnkGuide">使用说明</a>
+              </span>
+            </li>
+            <li data-i18n="n4">・ 《多蓉与哥布》（SLPS-02108）即将发布。</li>
+            <li data-i18n="n5">・ 《洛克人 DASH 2 第1章》（SLPS-02109）汉化中。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr><th data-i18n="thNotes">说明</th></tr>
+      <tr>
+        <td>
+          <ul class="menu-list">
+            <li data-i18n="n1">・ 汉化补丁仅支持 PS1 日版 Redump 双轨 BIN/CUE。</li>
+            <li data-i18n="n2">・ 汉化范围覆盖标题 Logo、菜单与界面图片文字、语音过场及对白字幕。</li>
+            <li data-i18n="n3">・ 当前为 Preview 版本，错漏与异常请反馈至 GitHub Issues。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr><th data-i18n="thLinks">链接</th></tr>
+      <tr>
+        <td>
+          <ul class="menu-list">
+            <li>・ <a href="https://github.com/Noctsyndrome/dash-revival-l10n">GitHub (dash-revival-l10n)</a></li>
+            <li>・ <a href="https://github.com/Noctsyndrome/dash-revival-l10n/blob/main/docs/faq.md" data-i18n="lnkFaq">常见问题 / FAQ</a></li>
+            <li>・ <a href="https://github.com/Noctsyndrome/dash-revival-l10n/issues/new/choose" data-i18n="lnkIssues">问题反馈 / Issues</a></li>
+            <li>・ <a href="https://www.denkibrew.com/">🍺 Dennki Brewing</a></li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <table class="retro section-gap">
+    <tr><th data-i18n="thD1Shots">洛克人 DASH 钢铁之心（SLPS-01141）</th></tr>
+    <tr>
+      <td>
+        <div class="shot-grid">
+          <div class="shot-item">
+            <a href="assets/shots/dash1-title.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash1-title.png" width="320" height="240" alt="DASH 1 Title Screen">
+            </a>
+            <span class="label" data-i18n="s11">标题画面</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/dash1-cutscene.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash1-cutscene.png" width="320" height="240" alt="DASH 1 Cutscene Subtitles">
+            </a>
+            <span class="label" data-i18n="s12">过场动画</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/dash1-options.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash1-options.png" width="320" height="240" alt="DASH 1 System Options">
+            </a>
+            <span class="label" data-i18n="s13">系统选项</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/dash1-npc.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash1-npc.png" width="320" height="240" alt="DASH 1 NPC Dialogue">
+            </a>
+            <span class="label" data-i18n="s14">NPC 对话</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/dash1-menu.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash1-menu.png" width="320" height="240" alt="DASH 1 Main Menu">
+            </a>
+            <span class="label" data-i18n="s15">主菜单</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/dash1-items.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash1-items.png" width="320" height="240" alt="DASH 1 Items">
+            </a>
+            <span class="label" data-i18n="s16">道具栏</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/dash1-equip.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash1-equip.png" width="320" height="240" alt="DASH 1 Equipment">
+            </a>
+            <span class="label" data-i18n="s17">零件装备</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/dash1-map.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash1-map.png" width="320" height="240" alt="DASH 1 Map">
+            </a>
+            <span class="label" data-i18n="s18">地图</span>
+          </div>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <table class="retro section-gap">
+    <tr><th data-i18n="thD2Shots">洛克人 DASH 2 伟大的遗产（SLPS-02711）</th></tr>
+    <tr>
+      <td>
+        <div class="shot-grid">
+          <div class="shot-item">
+            <a href="assets/shots/dash2-title.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash2-title.png" width="640" height="480" alt="DASH 2 Title Screen">
+            </a>
+            <span class="label" data-i18n="s21">标题画面</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/dash2-cutscene.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash2-cutscene.png" width="320" height="240" alt="DASH 2 Cutscene Subtitles">
+            </a>
+            <span class="label" data-i18n="s22">过场动画</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/dash2-options.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash2-options.png" width="320" height="240" alt="DASH 2 System Options">
+            </a>
+            <span class="label" data-i18n="s23">系统选项</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/dash2-npc.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash2-npc.png" width="320" height="240" alt="DASH 2 NPC Dialogue">
+            </a>
+            <span class="label" data-i18n="s24">NPC 对话</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/dash2-menu.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash2-menu.png" width="320" height="240" alt="DASH 2 Status Menu">
+            </a>
+            <span class="label" data-i18n="s25">状态菜单</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/dash2-items.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash2-items.png" width="320" height="240" alt="DASH 2 Items">
+            </a>
+            <span class="label" data-i18n="s26">道具栏</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/dash2-equip.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash2-equip.png" width="320" height="240" alt="DASH 2 Equipment">
+            </a>
+            <span class="label" data-i18n="s27">装备菜单</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/dash2-quiz.png" target="_blank" rel="noopener">
+              <img src="assets/shots/dash2-quiz.png" width="1280" height="960" alt="DASH 2 Chinese Quiz">
+            </a>
+            <span class="label" data-i18n="s28">汉字测验</span>
+          </div>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <table class="retro section-gap">
+    <tr><th data-i18n="thGfx">图片资材汉化（日版 → 中文）</th></tr>
+    <tr>
+      <td>
+        <div class="shot-grid">
+          <div class="shot-item">
+            <a href="assets/shots/gfx-mission.png" target="_blank" rel="noopener">
+              <img src="assets/shots/gfx-mission.png" width="960" height="720" alt="Mission Start and Complete Comparison">
+            </a>
+            <span class="label" data-i18n="g1">任务开始 / 任务完成</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/gfx-boss-hud.png" target="_blank" rel="noopener">
+              <img src="assets/shots/gfx-boss-hud.png" width="960" height="720" alt="Boss Battle HUD Comparison">
+            </a>
+            <span class="label" data-i18n="g2">Boss 战提示</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/gfx-racing.png" target="_blank" rel="noopener">
+              <img src="assets/shots/gfx-racing.png" width="960" height="720" alt="Racing Circuit Titles Comparison">
+            </a>
+            <span class="label" data-i18n="g3">竞速赛道标题</span>
+          </div>
+          <div class="shot-item">
+            <a href="assets/shots/gfx-credits.png" target="_blank" rel="noopener">
+              <img src="assets/shots/gfx-credits.png" width="960" height="720" alt="Ending Credits Comparison">
+            </a>
+            <span class="label" data-i18n="g4">片尾演职员表</span>
+          </div>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <table class="retro section-gap">
+    <tr><th data-i18n="thHandheld">掌机实机运行</th></tr>
+    <tr>
+      <td>
+        <div class="photo-grid">
+          <div class="disc-item">
+            <a href="assets/handheld-title.jpg" target="_blank" rel="noopener">
+              <img src="assets/handheld-title.jpg" width="1920" height="1080" alt="DASH 2 Title Screen on KONKR Pocket Advance">
+            </a>
+            <span class="label" data-i18n="hhTitle">DASH 2 · 标题画面</span>
+          </div>
+          <div class="disc-item">
+            <a href="assets/handheld-ingame.jpg" target="_blank" rel="noopener">
+              <img src="assets/handheld-ingame.jpg" width="1920" height="1080" alt="DASH 2 In-Game Dialogue on KONKR Pocket Advance">
+            </a>
+            <span class="label" data-i18n="hhIngame">DASH 2 · 实机画面</span>
+          </div>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <table class="retro section-gap">
+    <tr><th data-i18n="thDiscs">PS1 日版原盘</th></tr>
+    <tr>
+      <td>
+        <div class="disc-grid">
+          <div class="disc-item">
+            <a href="assets/discs-front.jpg" target="_blank" rel="noopener">
+              <img src="assets/discs-front.jpg" width="1920" height="1080" alt="PS1 Japanese Rockman Dash 1 and 2 front covers">
+            </a>
+            <span class="label" data-i18n="discFront">封面（SLPS-01141 / SLPS-02711）</span>
+          </div>
+          <div class="disc-item">
+            <a href="assets/discs-back.jpg" target="_blank" rel="noopener">
+              <img src="assets/discs-back.jpg" width="1920" height="1080" alt="PS1 Japanese Rockman Dash 1 and 2 back covers">
+            </a>
+            <span class="label" data-i18n="discBack">封底（SLPS-01141 / SLPS-02711）</span>
+          </div>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <table class="retro section-gap">
+    <tr><th data-i18n="thMore">更多项目</th></tr>
+    <tr>
+      <td class="more-cell">
+        <p class="more-note" data-i18n="moreNote">规划中...</p>
+        <img class="more-mascot" src="assets/kobun.png" width="250" height="350" alt="Kobun">
+      </td>
+    </tr>
+  </table>
+
+  <footer>
+    <p data-i18n="f1">本页面为个人非营利企划页面，与 CAPCOM 无任何关联。</p>
+    <p data-i18n="f2">仅分发补丁文件与说明文档，不包含原盘镜像、ROM、BIOS 或模拟器。</p>
+    <p>(c) CAPCOM CO., LTD. / <a href="https://www.denkibrew.com/">🍺 Dennki Brewing</a> / <a href="https://github.com/Noctsyndrome/dash-revival-l10n">GitHub</a></p>
+  </footer>
+</div>
+
+<script>
+const ZH_DEFAULT = { _lang: "zh-Hans", _title: document.title };
+document.querySelectorAll("[data-i18n]").forEach((el) => {
+  ZH_DEFAULT[el.getAttribute("data-i18n")] = el.textContent;
+});
+
+const I18N = {
+  zh: ZH_DEFAULT,
+  en: {
+    _lang: "en",
+    _title: "Project Dash Revival",
+    subtitle: "A personal revival project for the Rockman DASH series",
+    coverSource: "Source: CAPCOM SPECIAL SELECTION Rockman DASH 2",
+    thPatches: "Patches",
+    d1Name: "Rockman Dash (SLPS-01141)",
+    d2Name: "Rockman Dash 2 (SLPS-02711)",
+    lnkReleases: "Releases",
+    lnkGuide: "Guide",
+    thNotes: "Notes",
+    n1: "・ Patches target PS1 JP Redump 2-track BIN/CUE discs.",
+    n2: "・ Covers title logos, menus, UI textures, and voiced dialogue subtitles.",
+    n3: "・ Preview builds under active revision; report issues via GitHub Issues.",
+    n4: "・ Tron ni Kobun (SLPS-02108): Coming soon.",
+    n5: "・ Rockman Dash 2 Episode 1 (SLPS-02109): In progress.",
+    thLinks: "Links",
+    lnkFaq: "FAQ",
+    lnkIssues: "Issues",
+    thD1Shots: "Rockman Dash (SLPS-01141)",
+    s11: "Title Screen",
+    s12: "Cutscene Subtitles",
+    s13: "System Options",
+    s14: "NPC Dialogue",
+    s15: "Main Menu",
+    s16: "Items",
+    s17: "Equipment",
+    s18: "Map",
+    thD2Shots: "Rockman Dash 2 (SLPS-02711)",
+    s21: "Title Screen",
+    s22: "Cutscene Subtitles",
+    s23: "System Options",
+    s24: "NPC Dialogue",
+    s25: "Status Menu",
+    s26: "Items",
+    s27: "Equipment",
+    s28: "Chinese Quiz",
+    thGfx: "Localized Graphics (JP → ZH)",
+    g1: "Mission Start & Complete",
+    g2: "Boss Battle HUD",
+    g3: "Racing Circuit Titles",
+    g4: "Ending Credits",
+    thHandheld: "Running on Handheld",
+    hhTitle: "DASH 2 · Title Screen",
+    hhIngame: "DASH 2 · In-Game Dialogue",
+    thDiscs: "Original PS1 Japanese Discs",
+    discFront: "Front Covers (SLPS-01141 / SLPS-02711)",
+    discBack: "Back Covers (SLPS-01141 / SLPS-02711)",
+    thMore: "More Projects",
+    moreNote: "Planned...",
+    f1: "Unofficial, non-commercial fan project. Not affiliated with CAPCOM.",
+    f2: "Patches and documentation only. No ROMs, disc images, BIOS, or emulators."
+  }
+};
+
+const btnZh = document.getElementById("btn-zh");
+const btnEn = document.getElementById("btn-en");
+
+function applyLang(lang, save) {
+  const key = lang === "en" ? "en" : "zh";
+  const dict = I18N[key];
+  document.documentElement.lang = dict._lang;
+  document.title = dict._title;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k]) el.textContent = dict[k];
+  });
+  btnZh.setAttribute("aria-pressed", String(key === "zh"));
+  btnEn.setAttribute("aria-pressed", String(key === "en"));
+  if (save) {
+    try { localStorage.setItem("dash-revival-lang", key); } catch (_) {}
+    const url = new URL(location.href);
+    url.searchParams.set("lang", key);
+    history.replaceState(null, "", url.toString());
+  }
+}
+
+btnZh.addEventListener("click", () => applyLang("zh", true));
+btnEn.addEventListener("click", () => applyLang("en", true));
+
+(function init() {
+  const q = new URLSearchParams(location.search).get("lang");
+  let saved = null;
+  try { saved = localStorage.getItem("dash-revival-lang"); } catch (_) {}
+  applyLang(q || saved || "zh", false);
+})();
+</script>
+</body>
+</html>
